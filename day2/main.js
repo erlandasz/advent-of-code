@@ -1,74 +1,26 @@
-function main() {
-  const pattern = "roygbv";
-  const path =
-    "brrgoooogrovgvrovoobovrrorogbbvbovrvvoobgvobrvorgbvorgbvooorrbbvbboorvrbrbbgoogorvogrgvvobvbovogvrogooobbgoggroorrobrvobvbborbboovobvgvgvobovrrovvgggrorobvrggorgoggrrovobgrborrorggrgvoborrbggvorgvgooobooogbrrgvvvgbovvbgrgobrvvogbrvvoggvgogbogbogvbrvorbvorvoobobvgobvgbvrgorbobrogggrgogovrobbrgrgrgogbgogvovbvboorgbvgbvvbogvrgggvorvoggvbrrrrgbvbgbboobborbovgogvoobgbgrborgooogvvrrbvovobbvgvgvbovovgbrvbggvrogrovvbgbvbgobobbrbrorrbobvbbgorogggoggggovrbbobvvrvvbbrogobgvrvrbrvgvvggoorrbbogbvrrrbbogrggoborgrobvoobbgvbgbgogvvbvbvbvrrvorbrbbbggvgbggggbvobobogrvvbrgrobvvgoggbbvrgbbrogrooobvoogoovbvovbvobovbgoobvogvovborvrvrorgooorbogggoooggogbrvvgovrbbvborovbbvrrbvvgoggrgvoggbrbobgoggorgbgvgggooovooroorobgooggbobogvoooggogorggorgovgovgoboooggbgoggbgogobrggrovgbrovrgvovvvorogoobgovbrvvogbvbrgborooogrbbovgrbborvorgvgbbooogrvgborvbgvvvrrboorggoggrorogbvroggobovvgbgvvbgrvrobovvrggbovvvrobboogovvgbgogvgbbgobbbbgbg";
+const pattern = "roygbv";
 
-  const correctedPath = [];
+const path =
+  "brrgoooogrovgvrovoobovrrorogbbvbovrvvoobgvobrvorgbvorgbvooorrbbvbboorvrbrbbgoogorvogrgvvobvbovogvrogooobbgoggroorrobrvobvbborbboovobvgvgvobovrrovvgggrorobvrggorgoggrrovobgrborrorggrgvoborrbggvorgvgooobooogbrrgvvvgbovvbgrgobrvvogbrvvoggvgogbogbogvbrvorbvorvoobobvgobvgbvrgorbobrogggrgogovrobbrgrgrgogbgogvovbvboorgbvgbvvbogvrgggvorvoggvbrrrrgbvbgbboobborbovgogvoobgbgrborgooogvvrrbvovobbvgvgvbovovgbrvbggvrogrovvbgbvbgobobbrbrorrbobvbbgorogggoggggovrbbobvvrvvbbrogobgvrvrbrvgvvggoorrbbogbvrrrbbogrggoborgrobvoobbgvbgbgogvvbvbvbvrrvorbrbbbggvgbggggbvobobogrvvbrgrobvvgoggbbvrgbbrogrooobvoogoovbvovbvobovbgoobvogvovborvrvrorgooorbogggoooggogbrvvgovrbbvborovbbvrrbvvgoggrgvoggbrbobgoggorgbgvgggooovooroorobgooggbobogvoooggogorggorgovgovgoboooggbgoggbgogobrggrovgbrovrgvovvvorogoobgovbrvvogbvbrgborooogrbbovgrbborvorgvgbbooogrvgborvbgvvvrrboorggoggrorogbvroggobovvgbgvvbgrvrobovvrggbovvvrobboogovvgbgogvgbbgobbbbgbg";
 
-  for (const x of pattern) {
-    path.forEach((a) => {
-      if (a === x) {
-        correctedPath.push(a);
-      }
-    });
+function getDistance(from, to, cycle = pattern) {
+  const n = cycle.length;
+  const fromIdx = cycle.indexOf(from);
+  const toIdx = cycle.indexOf(to);
+
+  if (fromIdx === -1 || toIdx === -1) {
+    throw new RangeError(`character must be in "${cycle}"`);
   }
 
-  const distances = {
-    r: {
-      r: 6,
-      o: 1,
-      y: 2,
-      g: 3,
-      b: 4,
-      v: 5,
-    },
-    o: {
-      o: 6,
-      r: 5,
-      y: 1,
-      g: 2,
-      b: 3,
-      v: 4,
-    },
-    y: {
-      y: 6,
-      g: 1,
-      b: 2,
-      v: 3,
-      r: 4,
-      o: 5,
-    },
-    g: {
-      g: 6,
-      b: 1,
-      v: 2,
-      r: 3,
-      o: 4,
-      y: 5,
-    },
-    b: {
-      b: 6,
-      v: 1,
-      r: 2,
-      o: 3,
-      y: 4,
-      g: 5,
-    },
-    v: {
-      v: 6,
-      r: 1,
-      o: 2,
-      y: 3,
-      g: 4,
-      b: 5,
-    },
-  };
+  return fromIdx === toIdx ? n : (toIdx - fromIdx + n) % n;
+}
 
+function main() {
   let totalDistance = 0;
   let current = "r";
 
   for (const x of path) {
-    totalDistance += distances[current][x];
+    totalDistance += getDistance(current, x);
     current = x;
   }
 
