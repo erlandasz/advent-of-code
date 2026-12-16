@@ -28,22 +28,16 @@ function main() {
 }
 
 function mainDayTwo() {
-  const arrayPath = [];
-
-  let totalDistance = 0;
-  let current = "r";
-
-  for (const x of path) {
-    arrayPath.push(x);
-  }
-
+  const arrayPath = [...path];
   const patternByDistance = ["r", "v", "b", "g", "y", "o"];
-
   const optimizedPath = [];
 
   for (const x of patternByDistance) {
     optimizedPath.push(...arrayPath.filter((a) => a === x));
   }
+
+  let totalDistance = 0;
+  let current = "r";
 
   for (const e of optimizedPath) {
     totalDistance += getDistance(current, e);
