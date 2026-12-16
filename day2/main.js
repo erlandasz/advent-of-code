@@ -24,7 +24,35 @@ function main() {
     current = x;
   }
 
-  console.log(totalDistance);
+  console.log("day 1 answer: ", totalDistance);
+}
+
+function mainDayTwo() {
+  const arrayPath = [];
+
+  let totalDistance = 0;
+  let current = "r";
+
+  for (const x of path) {
+    arrayPath.push(x);
+  }
+
+  const patternByDistance = ["r", "v", "b", "g", "y", "o"];
+
+  const optimizedPath = [];
+
+  for (const x of patternByDistance) {
+    optimizedPath.push(...arrayPath.filter((a) => a === x));
+  }
+
+  for (const e of optimizedPath) {
+    totalDistance += getDistance(current, e);
+    current = e;
+  }
+
+  console.log("day 2 answer:", totalDistance);
 }
 
 main();
+
+mainDayTwo();
