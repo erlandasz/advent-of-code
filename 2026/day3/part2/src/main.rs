@@ -1,6 +1,6 @@
 extern crate alloc;
 
-use std::{fs, println};
+use std::{collections::HashSet, fs, println};
 
 fn read_file(path: &str) -> Vec<Vec<u8>> {
     fs::read_to_string(path)
@@ -59,23 +59,35 @@ fn main() {
     println!("Unique squares: {known_square_count}")
 }
 
-fn get_direction_between_points(a: &Point, b: &Point) -> (i64, i64) {
-    (
-        b.column as i64 - a.column as i64,
-        b.row as i64 - a.row as i64,
-    )
-}
-
-fn get_distance_between_points(a: &Point, b: &Point) -> i64 {
-    let d_col = a.column as i64 - b.column as i64;
-    let d_row = a.row as i64 - b.row as i64;
-
-    d_row * d_row + d_col * d_col
-}
-
 fn look_for_matching_points(points: &[Point], point_a: &Point, point_b: &Point) -> Option<Square> {
-    let distance: i64 = get_distance_between_points(&point_a, &point_b);
-    let (d_row, d_col): (i64, i64) = get_direction_between_points(&point_a, &point_b);
+    //  a & b known
+    //  A----B
+    //  |    |
+    //  |    |
+    //  C----D
+    //  c & d unknown
+
+    let expected_point_c: (i64, i64) = (0, 0);
+    let expected_point_d: (i64, i64) = (0, 0);
+
+    let side: (i64, i64) = (
+        point_b.row as i64 - point_a.row as i64,
+        point_b.column as i64 - point_a.column as i64,
+    );
+    let perp = (side.1, -side.0);
+
+    let expected_point_c = (point_a.row as i64 + perp.0, point_a.column as i64 + perp.1);
 
     return None;
+}
+
+fn to_point((row, column): (i64, i64)) -> Option<Point> {
+    if row < 0 || column < 0 {
+        return None;
+    }
+
+    Some(Point {
+        row: row as usize,
+        column: column as usize,
+    })
 }
