@@ -67,10 +67,10 @@ fn get_direction_between_points(a: &Point, b: &Point) -> (i64, i64) {
 }
 
 fn get_distance_between_points(a: &Point, b: &Point) -> i64 {
-    let dx = a.column as i64 - b.column as i64;
-    let dy = a.row as i64 - b.row as i64;
+    let d_col = a.column as i64 - b.column as i64;
+    let d_row = a.row as i64 - b.row as i64;
 
-    dx * dx + dy * dy
+    d_row * d_row + d_col * d_col
 }
 
 fn look_for_matching_points(points: &[Point], point_a: &Point, point_b: &Point) -> Option<Square> {
